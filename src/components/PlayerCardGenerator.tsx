@@ -22,6 +22,13 @@ interface PlayerCardGeneratorProps {
   playSound: (type: 'click' | 'hover') => void;
 }
 
+export function buildPlayerShareUrl(gamerTag: string, currentHref?: string): string {
+  const href =
+    currentHref ?? (typeof window !== 'undefined' ? window.location.href : '');
+  const baseHref = href.split('#')[0];
+  return `${baseHref}#player=${encodeURIComponent(gamerTag)}`;
+}
+
 const AVATAR_PRESETS = [
   {
     id: 'cyber-samurai',
@@ -67,7 +74,9 @@ export default function PlayerCardGenerator({ playSound }: PlayerCardGeneratorPr
   const [isGenerating, setIsGenerating] = useState(false);
   const [showCard, setShowCard] = useState(false);
   const [typingText, setTypingText] = useState('');
-  const [copied, setCopied] = useState(false);
+  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'fallback'>('idle');
+  const [shareUrlPreview, setShareUrlPreview] = useState<string | null>(null);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // 3D Card tilt state
   const cardRef = useRef<HTMLDivElement>(null);
@@ -184,12 +193,67 @@ export default function PlayerCardGenerator({ playSound }: PlayerCardGeneratorPr
     setGeneratedCard(null);
   };
 
-  const handleCopyTag = () => {
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) {
+        clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
+
+  const scheduleCopyReset = (delayMs: number) => {
+    if (copyTimerRef.current) {
+      clearTimeout(copyTimerRef.current);
+    }
+    copyTimerRef.current = setTimeout(() => {
+      setCopyState('idle');
+      setShareUrlPreview(null);
+    }, delayMs);
+  };
+
+  const handleCopyTag = async () => {
     playSound('click');
-    if (generatedCard?.gamerTag) {
-      navigator.clipboard.writeText(`https://tejapriyanhub.vercel.app/#player=${generatedCard.gamerTag}`);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+    if (!generatedCard?.gamerTag) return;
+
+    const shareUrl = buildPlayerShareUrl(generatedCard.gamerTag);
+
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(shareUrl);
+        setCopyState('copied');
+        setShareUrlPreview(null);
+        scheduleCopyReset(2000);
+        return;
+      }
+    } catch {
+      // Fall through to legacy/manual fallback
+    }
+
+    let fallbackCopied = false;
+    try {
+      if (typeof document !== 'undefined' && typeof document.execCommand === 'function') {
+        const textarea = document.createElement('textarea');
+        textarea.value = shareUrl;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        fallbackCopied = document.execCommand('copy');
+        document.body.removeChild(textarea);
+      }
+    } catch {
+      fallbackCopied = false;
+    }
+
+    if (fallbackCopied) {
+      setCopyState('copied');
+      setShareUrlPreview(null);
+      scheduleCopyReset(2000);
+    } else {
+      setCopyState('fallback');
+      setShareUrlPreview(shareUrl);
+      scheduleCopyReset(5000);
     }
   };
 
@@ -542,8 +606,16 @@ export default function PlayerCardGenerator({ playSound }: PlayerCardGeneratorPr
                   onClick={handleCopyTag}
                   className="flex-1 py-2.5 px-3 rounded-xl bg-dark-background/80 border border-accent-magenta/50 text-accent-magenta font-mono text-xs font-bold uppercase flex items-center justify-center gap-1.5 hover:bg-accent-magenta/10"
                 >
-                  {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Share2 className="w-3.5 h-3.5" />}
-                  {copied ? 'Copied!' : 'Share Card'}
+                  {copyState === 'copied' ? (
+                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                  ) : (
+                    <Share2 className="w-3.5 h-3.5" />
+                  )}
+                  {copyState === 'copied'
+                    ? 'Copied!'
+                    : copyState === 'fallback'
+                      ? 'Copy Failed'
+                      : 'Share Card'}
                 </button>
                 <button
                   onClick={handleReset}
@@ -553,6 +625,15 @@ export default function PlayerCardGenerator({ playSound }: PlayerCardGeneratorPr
                   <RefreshCw className="w-3.5 h-3.5" />
                 </button>
               </div>
+              {copyState === 'fallback' && shareUrlPreview && (
+                <div
+                  role="status"
+                  className="relative z-10 mt-3 p-2.5 rounded-xl bg-amber-500/10 border border-amber-400/30 font-mono text-[11px] text-amber-200 break-all"
+                >
+                  Clipboard unavailable — copy link manually:{' '}
+                  <span className="text-accent-cyan select-all">{shareUrlPreview}</span>
+                </div>
+              )}
             </div>
           </motion.div>
         )}

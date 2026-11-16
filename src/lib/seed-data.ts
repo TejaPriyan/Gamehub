@@ -9,8 +9,18 @@ export interface ExtendedMiniGame extends MiniGames {
   controlsInfo?: string;
 }
 
-const gameImage = (file: string) => {
-  return `/images/games/${file}`;
+export function resolveBaseUrl(base: string | undefined = import.meta.env.BASE_URL): string {
+  const raw = base && base.trim() ? base.trim() : '/';
+  return raw.endsWith('/') ? raw : `${raw}/`;
+}
+
+export const gameImage = (
+  file: string,
+  base: string | undefined = import.meta.env.BASE_URL
+) => {
+  const normalizedBase = resolveBaseUrl(base);
+  const cleanFile = file.replace(/^\/+/, '');
+  return `${normalizedBase}images/games/${cleanFile}`;
 };
 
 export const seedMiniGames: ExtendedMiniGame[] = [

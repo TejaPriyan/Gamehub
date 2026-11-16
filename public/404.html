@@ -4,15 +4,34 @@
     <meta charset="utf-8" />
     <title>Teja Priyan World</title>
     <script>
-      // SPA fallback for static hosting (e.g. GitHub Pages).
+      // SPA fallback for static hosting (e.g. GitHub Pages or root static host).
       // Preserve the intended deep link and hand it back to the client router.
       (function () {
-        var path = window.location.pathname.replace(/\/$/, "");
-        var segments = path.split("/").filter(Boolean);
-        // First segment is the repo name when hosted under a project site.
-        var route = "/" + segments.slice(1).join("/");
-        sessionStorage.setItem("gh-pages-redirect", route);
-        window.location.replace(path.substring(0, path.length) ? "/" + segments[0] + "/" : "/");
+        var KNOWN_SUBPATH = "/Gamehub";
+        var pathname = window.location.pathname || "/";
+        var normalizedPath = pathname.replace(/\/+$/, "") || "/";
+        var isSubpath =
+          normalizedPath.toLowerCase() === KNOWN_SUBPATH.toLowerCase() ||
+          normalizedPath.toLowerCase().indexOf(KNOWN_SUBPATH.toLowerCase() + "/") === 0;
+
+        var base = isSubpath ? KNOWN_SUBPATH + "/" : "/";
+        var routePath = isSubpath
+          ? normalizedPath.slice(KNOWN_SUBPATH.length) || "/"
+          : normalizedPath;
+        if (routePath.charAt(0) !== "/") {
+          routePath = "/" + routePath;
+        }
+        var route = routePath + (window.location.search || "") + (window.location.hash || "");
+
+        try {
+          sessionStorage.setItem("gh-pages-redirect", route);
+        } catch (e) {
+          // Ignore storage errors in restricted browsing contexts
+        }
+
+        if (pathname !== base) {
+          window.location.replace(base);
+        }
       })();
     </script>
   </head>

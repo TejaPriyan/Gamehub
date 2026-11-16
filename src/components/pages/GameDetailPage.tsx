@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { ArrowLeft, Play, Trophy, Star, Gamepad2, Target, Zap, Shield, Sparkles } from 'lucide-react';
 import { BaseCrudService } from '@/integrations';
 import { seedMiniGames, ExtendedMiniGame } from '@/lib/seed-data';
+import { playUiSound } from '@/lib/audio';
 import { Image } from '@/components/ui/image';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -45,22 +46,7 @@ export default function GameDetailPage() {
 
   const playSound = (type: 'click' | 'hover') => {
     if (!audioEnabled) return;
-    try {
-      const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
-      if (AudioCtx) {
-        const ctx = new AudioCtx();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = type === 'click' ? 'square' : 'sine';
-        osc.frequency.setValueAtTime(type === 'click' ? 440 : 880, ctx.currentTime);
-        gain.gain.setValueAtTime(0.1, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.1);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.11);
-      }
-    } catch {}
+    playUiSound(type);
   };
 
   const handleBack = () => {

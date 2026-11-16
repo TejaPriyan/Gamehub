@@ -8,6 +8,30 @@ import PlayerCardGenerator from '@/components/PlayerCardGenerator';
 import MiniGamesArena from '@/components/MiniGamesArena';
 import AnimatedBackground from '@/components/AnimatedBackground';
 import { Image } from '@/components/ui/image';
+import { playUiSound } from '@/lib/audio';
+
+const STAT_COLOR_STYLES = {
+  cyan: {
+    text: 'text-accent-cyan',
+    hoverBorder: 'group-hover:border-accent-cyan/50',
+    glitch: 'glitch-text-cyan',
+  },
+  magenta: {
+    text: 'text-accent-magenta',
+    hoverBorder: 'group-hover:border-accent-magenta/50',
+    glitch: 'glitch-text-magenta',
+  },
+  purple: {
+    text: 'text-accent-purple',
+    hoverBorder: 'group-hover:border-accent-purple/50',
+    glitch: 'glitch-text-purple',
+  },
+  white: {
+    text: 'text-white',
+    hoverBorder: 'group-hover:border-white/50',
+    glitch: 'glitch-text-cyan',
+  },
+} as const;
 
 export default function HomePage() {
   const [audioEnabled, setAudioEnabled] = useState(false);
@@ -43,16 +67,8 @@ export default function HomePage() {
 
   // Play sound effect
   const playSound = (type: 'click' | 'hover') => {
-    if (audioEnabled) {
-      const audio = new Audio();
-      if (type === 'click') {
-        audio.src = 'data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUKXh8LdjHAU2kdXzzn0vBSF1xe/glEILElyx6OyrWBUIRJzd8sFuIwUuhM/z3I4+CRZnvO/mnVEMDU6k4PG6ZRwFNI/T8tGAMQUfcsXv45ZFCw9YrujusVsWCEKZ2/K8aygFKn/M8tyOPQkXZ7vv6aFUDA1MouDxt2YcBTGOz/PUhDQGHG/D7+aZSgwMVKzn77RfGQc9ldf0wHEqBSh+y/LajT0KGGe67+mjVgwNSp/e8bllHQUwjM7z1YU2Bhxuw+/nmksMC1Kq5u+2YRsGPJPV9L90LAUmfMry3I4+CRhnue/ro1kNDEie3fK9aB4FLYrM8tiIOQYfbcLv6JxPDBBPqOXwtmMcBjKP0vPTgjMGHXHE7+aaSQwLUqrl77RgGwY7kdTzwHQuBSR6yPLbjz8JGWe47+ylWw0MRpzb8sFsIAUshM7y2Ik3CBppu+/mnE4MDlCl4fC3YxwGNo/S88+BMgYeb8Pv5ppKDAtRqeXvtWEbBjuR1PPAdC0FI3nH8tyOPwkaZ7jv66VbDQxFm9rxwWsgBS2EzvLYiTcIG2m77+acTgwOUKXh8LdjHAU2j9Lzz4EyBh5vw+/mmkoMC1Gp5e+1YRsGO5HU88B0LQUjec';
-      } else {
-        audio.src = 'data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUKXh8LdjHAU2kdXzzn0vBSF1xe/glEILElyx6OyrWBUIRJzd8sFuIwUuhM/z3I4+CRZnvO/mnVEMDU6k4PG6ZRwFNI/T8tGAMQUfcsXv45ZFCw9YrujusVsWCEKZ2/K8aygFKn/M8tyOPQkXZ7vv6aFUDA1MouDxt2YcBTGOz/PUhDQGHG/D7+aZSgwMVKzn77RfGQc9ldf0wHEqBSh+y/LajT0KGGe67+mjVgwNSp/e8bllHQUwjM7z1YU2Bhxuw+/nmksMC1Kq5u+2YRsGPJPV9L90LAUmfMry3I4+CRhnue/ro1kNDEie3fK9aB4FLYrM8tiIOQYfbcLv6JxPDBBPqOXwtmMcBjKP0vPTgjMGHXHE7+aaSQwLUqrl77RgGwY7kdTzwHQuBSR6yPLbjz8JGWe47+ylWw0MRpzb8sFsIAUshM7y2Ik3CBppu+/mnE4MDlCl4fC3YxwGNo/S88+BMgYeb8Pv5ppKDAtRqeXvtWEbBjuR1PPAdC0FI3nH8tyOPwkaZ7jv66VbDQxFm9rxwWsgBS2EzvLYiTcIG2m77+acTgwOUKXh8LdjHAU2j9Lzz4EyBh5vw+/mmkoMC1Gp5e+1YRsGO5HU88B0LQUjec';
-      }
-      audio.volume = 0.15;
-      audio.play().catch(() => {});
-    }
+    if (!audioEnabled) return;
+    playUiSound(type);
   };
 
   useEffect(() => {
@@ -90,6 +106,9 @@ export default function HomePage() {
         }
         .glitch-text-magenta {
           text-shadow: 2px 0px 4px rgba(255, 0, 255, 0.6), -2px 0px 2px rgba(0, 255, 255, 0.4);
+        }
+        .glitch-text-purple {
+          text-shadow: 2px 0px 4px rgba(138, 43, 226, 0.6), -2px 0px 2px rgba(0, 255, 255, 0.4);
         }
         .neon-border-glow {
           box-shadow: 0 0 15px rgba(0, 255, 255, 0.2), inset 0 0 15px rgba(0, 255, 255, 0.1);
@@ -269,30 +288,33 @@ export default function HomePage() {
               transition={{ duration: 0.8, staggerChildren: 0.2 }}
             >
               {[
-                { icon: Zap, value: "100K+", label: "Operatives Forged", color: "text-accent-cyan" },
-                { icon: Trophy, value: "6 HYPER", label: "Playable Challenges", color: "text-accent-magenta" },
-                { icon: Target, value: "120 FPS", label: "Zero-Lag Canvas", color: "text-accent-purple" },
-                { icon: Cpu, value: "<12ms", label: "Server Latency", color: "text-white" }
-              ].map((stat, index) => (
-                <motion.div 
-                  key={index}
-                  className="flex-1 flex items-center gap-4 p-6 bg-white/5 border border-white/10 cyber-clip-path hover:bg-white/10 transition-colors group"
-                  whileHover={{ scale: 1.02 }}
-                  onMouseEnter={() => playSound('hover')}
-                >
-                  <div className={`p-3 bg-dark-background border border-white/10 rounded-sm group-hover:border-${stat.color.split('-')[1]}/50 transition-colors`}>
-                    <stat.icon className={`w-6 h-6 ${stat.color}`} />
-                  </div>
-                  <div>
-                    <div className={`font-heading text-3xl font-black ${stat.color} glitch-text-${stat.color.split('-')[1] || 'cyan'}`}>
-                      {stat.value}
+                { icon: Zap, value: "100K+", label: "Operatives Forged", theme: "cyan" as const },
+                { icon: Trophy, value: "8 HYPER", label: "Playable Challenges", theme: "magenta" as const },
+                { icon: Target, value: "120 FPS", label: "Zero-Lag Canvas", theme: "purple" as const },
+                { icon: Cpu, value: "<12ms", label: "Server Latency", theme: "white" as const }
+              ].map((stat, index) => {
+                const styles = STAT_COLOR_STYLES[stat.theme];
+                return (
+                  <motion.div 
+                    key={index}
+                    className="flex-1 flex items-center gap-4 p-6 bg-white/5 border border-white/10 cyber-clip-path hover:bg-white/10 transition-colors group"
+                    whileHover={{ scale: 1.02 }}
+                    onMouseEnter={() => playSound('hover')}
+                  >
+                    <div className={`p-3 bg-dark-background border border-white/10 rounded-sm ${styles.hoverBorder} transition-colors`}>
+                      <stat.icon className={`w-6 h-6 ${styles.text}`} />
                     </div>
-                    <div className="text-xs text-light-foreground/60 uppercase tracking-wider font-mono">
-                      {stat.label}
+                    <div>
+                      <div className={`font-heading text-3xl font-black ${styles.text} ${styles.glitch}`}>
+                        {stat.value}
+                      </div>
+                      <div className="text-xs text-light-foreground/60 uppercase tracking-wider font-mono">
+                        {stat.label}
+                      </div>
                     </div>
-                  </div>
-                </motion.div>
-              ))}
+                  </motion.div>
+                );
+              })}
             </motion.div>
           </div>
         </section>
