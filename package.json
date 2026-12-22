@@ -72,7 +72,7 @@
     "@wix/essentials": "^1.0.1",
     "@wix/events": "^1.0.704",
     "@wix/faq": "^1.0.42",
-    "@wix/fast-gallery-vibe": "1.28.0",
+    "@wix/fast-gallery-vibe": "1.59.0",
     "@wix/forms": "^1.0.313",
     "@wix/gift-vouchers": "^1.0.57",
     "@wix/headless-components": "^0.0.27",
