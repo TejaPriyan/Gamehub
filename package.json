@@ -90,7 +90,7 @@
     "@wix/restaurants": "^1.0.442",
     "@wix/ricos": "^1.0.4",
     "@wix/sdk": "^1.17.8",
-    "@wix/seo": "^1.0.39",
+    "@wix/seo": "^1.0.140",
     "@wix/services-definitions": "^1.0.1",
     "@wix/services-manager": "^1.0.2",
     "@wix/services-manager-react": "^1.0.3",
