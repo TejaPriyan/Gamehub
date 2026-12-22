@@ -78,7 +78,7 @@
     "@wix/headless-components": "^0.0.27",
     "@wix/image": "1.392.0",
     "@wix/image-kit": "^1.0.0",
-    "@wix/media": "^1.0.228",
+    "@wix/media": "^1.0.469",
     "@wix/members": "^1.0.304",
     "@wix/monitoring-astro": "^2.7.0",
     "@wix/multilingual": "^1.0.233",
