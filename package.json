@@ -17,7 +17,7 @@
   },
   "dependencies": {
     "@astrojs/check": "0.9.4",
-    "@astrojs/cloudflare": "^12.6.6",
+    "@astrojs/cloudflare": "^13.1.10",
     "@astrojs/react": "4.3.0",
     "@astrojs/tailwind": "6.0.2",
     "@hello-pangea/dnd": "18.0.1",
@@ -164,6 +164,13 @@
     "es-toolkit": ">=1.53.1",
     "tar": ">=8.0.2",
     "tinypool": ">=2.1.2",
-    "css-what": ">=8.1.0"
+    "css-what": ">=8.1.0",
+    "domutils": ">=4.1.0",
+    "i18next": ">=26.3.4",
+    "minimatch": ">=11.0.8",
+    "sharp": ">=0.35.5",
+    "undici": ">=7.30.1",
+    "ws": ">=8.23.0",
+    "zod": "$zod"
   }
 }
