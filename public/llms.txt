@@ -1,0 +1,14 @@
+# Gamehub (Teja Priyan World)
+
+> Cyberpunk browser gaming arena and custom player-card hub by Teja Priyan, built with Astro, React, Three.js, TypeScript, and Tailwind CSS.
+
+## Live URLs
+- [Play Gamehub Arena](https://tejapriyan.github.io/Gamehub/)
+- [Source Code (GitHub)](https://github.com/TejaPriyan/Gamehub)
+
+## Highlights
+- Forge custom neon player cards and compete across interactive browser arcade challenges
+- Built with Astro, React 18, Three.js, Framer Motion, Zustand, and Tailwind CSS
+
+## Author
+- Teja Priyan — [GitHub](https://github.com/TejaPriyan)
