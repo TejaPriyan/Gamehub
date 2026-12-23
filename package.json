@@ -17,7 +17,7 @@
   },
   "dependencies": {
     "@astrojs/check": "0.9.4",
-    "@astrojs/cloudflare": "12.5.5",
+    "@astrojs/cloudflare": "^12.6.6",
     "@astrojs/react": "4.3.0",
     "@astrojs/tailwind": "6.0.2",
     "@hello-pangea/dnd": "18.0.1",
@@ -149,9 +149,9 @@
     "react-dom": "^18.3.0",
     "sass-embedded": "^1.89.2",
     "typescript": "^5.8.3",
-    "vite": "^6.4.1",
+    "vite": "^6.4.6",
     "vite-tsconfig-paths": "^5.1.4",
-    "vitest": "^3.2.7"
+    "vitest": "^4.1.12"
   },
   "optionalDependencies": {
     "@rollup/rollup-linux-x64-gnu": "4.45.1"
@@ -160,6 +160,10 @@
     "@wix/services-definitions": "^1.0.1",
     "@wix/services-manager": "^1.0.2",
     "@wix/services-manager-react": "^1.0.3",
-    "@wix/headless-forms": "0.0.45"
+    "@wix/headless-forms": "0.0.45",
+    "es-toolkit": ">=1.53.1",
+    "tar": ">=8.0.2",
+    "tinypool": ">=2.1.2",
+    "css-what": ">=8.1.0"
   }
 }
